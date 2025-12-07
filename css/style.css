@@ -1,0 +1,220 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Hero & Container */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+}
+
+.container {
+    text-align: center;
+    z-index: 2;
+    max-width: 90%;
+}
+
+/* Main Titles */
+.main-title {
+    font-size: 2.8rem;
+    font-weight: 900;
+    margin-bottom: 10px;
+    animation: fadeInUp 1s ease-out;
+}
+
+.gift-title {
+    font-size: 3.8rem;
+    font-weight: 900;
+    background: linear-gradient(90deg, #ff8a00, #da22ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 30px;
+    animation: fadeInUp 1.3s ease-out;
+}
+
+/* Gift Card */
+.gift-card {
+    width: 90%;
+    max-width: 380px;
+    height: 220px;
+    margin: 40px auto;
+    perspective: 1000px;
+}
+
+.card-inner {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, #ffd700, #ffed4e, #ffd700);
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    position: relative;
+    overflow: hidden;
+    animation: float 6s ease-in-out infinite;
+}
+
+.shine {
+    position: absolute;
+    top: -150%;
+    left: -150%;
+    width: 300%;
+    height: 300%;
+    background: linear-gradient(135deg, transparent 30%, rgba(255,255,255,0.7) 50%, transparent 70%);
+    animation: shineEffect 4s infinite linear;
+}
+
+.card-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #333;
+}
+
+.card-text h1 {
+    font-size: 2.8rem;
+    font-weight: 900;
+    margin-bottom: 8px;
+    text-shadow: 2px 2px 5px rgba(255,255,255,0.9);
+}
+
+.card-text p {
+    font-size: 1.6rem;
+    font-weight: bold;
+}
+
+/* Text & Urgency */
+.offer-text {
+    font-size: 1.3rem;
+    margin: 20px 0;
+    opacity: 0.9;
+}
+
+.urgency {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #ffff00;
+    text-shadow: 0 0 10px rgba(255,255,0,0.8);
+    margin: 15px 0;
+}
+
+.urgency strong {
+    font-size: 2rem;
+    color: #ff0066;
+}
+
+/* Claim Button */
+.claim-btn {
+    padding: 18px 40px;
+    font-size: 1.4rem;
+    font-weight: 900;
+    background: linear-gradient(45deg, #ff416c, #ff4757);
+    border: none;
+    border-radius: 50px;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(255, 65, 108, 0.5);
+    transition: all 0.3s;
+    animation: bounce 2s infinite;
+    margin: 20px 0;
+}
+
+.claim-btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 40px rgba(255, 65, 108, 0.7);
+}
+
+/* Footer Note */
+.footer-note {
+    margin-top: 30px;
+    font-size: 1.1rem;
+    opacity: 0.8;
+    animation: fadeIn 2s ease-in 1.5s forwards;
+    opacity: 0;
+}
+
+/* Particles Canvas */
+#particles {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(50px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotateX(0); }
+    50% { transform: translateY(-20px) rotateX(8deg); }
+}
+
+@keyframes shineEffect {
+    0% { transform: translateX(-100%) translateY(-100%) rotate(30deg); }
+    100% { transform: translateX(100%) translateY(100%) rotate(30deg); }
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-20px); }
+    60% { transform: translateY(-10px); }
+}
+
+@keyframes fadeIn {
+    to { opacity: 0.8; }
+}
+
+/* RESPONSIVE BREAKPOINTS */
+
+/* Mobile Small (320px - 480px) */
+@media (max-width: 480px) {
+    .main-title { font-size: 2.3rem; font-weight: 700; margin-left: -15px; }
+    .gift-title { font-size: 2.3rem; }
+    .card-text h1 { font-size: 2.2rem; }
+    .card-text p { font-size: 1.3rem; }
+    .claim-btn { font-size: 1.2rem; padding: 16px 80px; }
+    .urgency { font-size: 1.3rem; }
+    .urgency strong { font-size: 1.7rem; }
+}
+
+/* Tablet (481px - 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+    .main-title { font-size: 3.5rem; }
+    .gift-title { font-size: 4.5rem; }
+}
+
+/* Desktop Small (769px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .main-title { font-size: 4rem; }
+    .gift-title { font-size: 5.5rem; }
+}
+
+/* Large Desktop */
+@media (min-width: 1025px) {
+    .main-title { font-size: 4.5rem; }
+    .gift-title { font-size: 6rem; }
+    .gift-card { max-width: 420px; height: 250px; }
+    .card-text h1 { font-size: 3.2rem; }
+}
